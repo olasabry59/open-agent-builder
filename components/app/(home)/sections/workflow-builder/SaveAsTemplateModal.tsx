@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Save, Tag, FolderOpen, Clock, BarChart3, Globe, Lock, Info } from "lucide-react";
-import { useMutation } from "convex/react";
+import { useMutation, useUser } from "@/lib/stubs/compat";
 import { api } from "@/convex/_generated/api";
 import { toast } from "sonner";
-import { useUser } from "@clerk/nextjs";
 
 interface SaveAsTemplateModalProps {
   isOpen: boolean;

@@ -13,13 +13,6 @@ export async function GET(
   try {
     const { workflowId } = await params;
 
-    if (!isConvexConfigured()) {
-      return NextResponse.json(
-        { error: 'Convex not configured' },
-        { status: 500 }
-      );
-    }
-
     const convex = await getAuthenticatedConvexClient();
 
     // Look up by customId first, then try as Convex ID
@@ -74,13 +67,6 @@ export async function DELETE(
 ) {
   try {
     const { workflowId } = await params;
-
-    if (!isConvexConfigured()) {
-      return NextResponse.json(
-        { error: 'Convex not configured' },
-        { status: 500 }
-      );
-    }
 
     const convex = await getAuthenticatedConvexClient();
 

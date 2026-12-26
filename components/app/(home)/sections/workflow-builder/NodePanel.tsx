@@ -5,9 +5,8 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import VariableReferencePicker from "./VariableReferencePicker";
 import { toast } from "sonner";
-import { useQuery } from "convex/react";
+import { useQuery, useUser } from "@/lib/stubs/compat";
 import { api } from "@/convex/_generated/api";
-import { useUser } from "@clerk/nextjs";
 import { Id } from "@/convex/_generated/dataModel";
 import FirecrawlLogo from "@/components/icons/FirecrawlLogo";
 

@@ -64,7 +64,7 @@ import type { WorkflowNode, WorkflowEdge } from "@/lib/workflow/types";
 import { nodeTypes } from "./CustomNodes";
 import { detectDuplicateCredentials } from "@/lib/workflow/duplicate-detection";
 import { cleanupInvalidEdges } from "@/lib/workflow/edge-cleanup";
-import { useQuery, useMutation } from "convex/react";
+import { useQuery, useMutation } from "@/lib/stubs/compat";
 import { api } from "@/convex/_generated/api";
 
 interface WorkflowBuilderProps {

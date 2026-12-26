@@ -21,6 +21,15 @@ export interface ApiAuthResult {
  */
 export async function validateApiKey(request: NextRequest): Promise<ApiAuthResult> {
   try {
+    // In local mode without Clerk configured, allow local user access
+    if (!process.env.CLERK_SECRET_KEY || !process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+      return {
+        authenticated: true,
+        userId: 'local-user',
+        authType: 'clerk'
+      };
+    }
+
     // First, check for Clerk authentication (UI users)
     const { userId } = await auth();
     if (userId) {

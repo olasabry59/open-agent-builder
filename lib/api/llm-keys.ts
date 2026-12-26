@@ -13,7 +13,7 @@ import { api } from "@/convex/_generated/api";
 const getConvexClient = () => {
   const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
   if (!convexUrl) {
-    throw new Error("NEXT_PUBLIC_CONVEX_URL is not configured");
+    return null;
   }
   return new ConvexClient(convexUrl);
 };
@@ -34,6 +34,9 @@ export async function getLLMApiKey(
   if (userId) {
     try {
       const client = getConvexClient();
+      if (!client) {
+        throw new Error('Convex not configured');
+      }
       const userKey = await client.query(api.userLLMKeys.getActiveKey, {
         userId,
         provider,

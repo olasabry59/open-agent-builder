@@ -7,29 +7,35 @@
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../convex/_generated/api";
 import { auth } from "@clerk/nextjs/server";
+import { createMemoryConvexClient } from "@/lib/stubs/memory-store";
 
 let convexClient: ConvexHttpClient | null = null;
+let memoryClient: ReturnType<typeof createMemoryConvexClient> | null = null;
+
+function getMemoryClient(): ConvexHttpClient {
+  if (!memoryClient) {
+    memoryClient = createMemoryConvexClient();
+  }
+  return memoryClient as unknown as ConvexHttpClient;
+}
 
 /**
  * Get an unauthenticated Convex client
  * Use getAuthenticatedConvexClient() when user auth is needed
  */
 export function getConvexClient(): ConvexHttpClient {
+  const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+
+  if (!url) {
+    return getMemoryClient();
+  }
+
   if (!convexClient) {
-    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
-
-    if (!url) {
-      throw new Error(
-        'Convex URL not configured. ' +
-        'Please add NEXT_PUBLIC_CONVEX_URL to .env.local'
-      );
-    }
-
     try {
       convexClient = new ConvexHttpClient(url);
     } catch (error) {
       console.error('Failed to initialize Convex client:', error);
-      throw new Error(`Convex client initialization failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      return getMemoryClient();
     }
   }
 
@@ -44,29 +50,27 @@ export async function getAuthenticatedConvexClient(): Promise<ConvexHttpClient> 
   const url = process.env.NEXT_PUBLIC_CONVEX_URL;
 
   if (!url) {
-    throw new Error(
-      'Convex URL not configured. ' +
-      'Please add NEXT_PUBLIC_CONVEX_URL to .env.local'
-    );
+    return getMemoryClient();
   }
 
   const client = new ConvexHttpClient(url);
 
-  try {
-    // Get Clerk auth token
-    const { getToken } = await auth();
-    const token = await getToken({ template: "convex" });
+  if (process.env.CLERK_SECRET_KEY && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+    try {
+      // Get Clerk auth token
+      const { getToken } = await auth();
+      const token = await getToken({ template: "convex" });
 
-    // Set the authentication token
-    if (token) {
-      client.setAuth(token);
-    } else {
-      console.warn('No Clerk token available - using unauthenticated client');
+      // Set the authentication token
+      if (token) {
+        client.setAuth(token);
+      } else {
+        console.warn('No Clerk token available - using unauthenticated client');
+      }
+    } catch (error) {
+      console.error('Failed to get Clerk token:', error);
+      // Continue with unauthenticated client instead of throwing
     }
-  } catch (error) {
-    console.error('Failed to get Clerk token:', error);
-    // Continue with unauthenticated client instead of throwing
-    // This allows the app to function even if Clerk auth fails
   }
 
   return client;

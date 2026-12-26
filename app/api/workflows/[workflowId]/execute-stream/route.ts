@@ -41,16 +41,7 @@ export async function POST(
         const body = await request.json();
         const inputs = body || {};
 
-        // Get workflow from Convex
-        if (!isConvexConfigured()) {
-          sendEvent('error', {
-            error: 'Convex not configured',
-            workflowId,
-          });
-          controller.close();
-          return;
-        }
-
+        // Get workflow from Convex (or in-memory fallback)
         const convex = await getAuthenticatedConvexClient();
 
         // Look up workflow - try customId first, then try as Convex ID

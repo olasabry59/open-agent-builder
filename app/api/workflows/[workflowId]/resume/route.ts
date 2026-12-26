@@ -45,13 +45,7 @@ export async function POST(
           return;
         }
 
-        // Get workflow from Convex
-        if (!isConvexConfigured()) {
-          sendEvent('error', { error: 'Convex not configured' });
-          controller.close();
-          return;
-        }
-
+        // Get workflow from Convex (or in-memory fallback)
         const convex = await getAuthenticatedConvexClient();
 
         // Look up workflow

@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة القصص التفاعلية للمعلمات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6a5acd;
+            --secondary-color: #ff7e5f;
+            --accent-color: #20b2aa;
+            --sheets-color: #4CAF50; /* لون خاص للشيتات */
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 126, 95, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(106, 90, 205, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(32, 178, 170, 0.03) 0%, transparent 30%);
+            z-index: -1;
+        }
+        
+        /* تصميم الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #7b68ee 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-btn:hover {
+            background-color: #ff6b4a;
+            transform: translateY(-2px);
+        }
+        
+        /* تصميم المحتوى الرئيسي */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .welcome-section h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+        }
+        
+        .welcome-section p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background-color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background-color: #f0f0f0;
+        }
+        
+        /* تصميم عرض القصص والألعاب والشيتات */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--sheets-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .card-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+        
+        .card-description {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .tag {
+            background-color: #f0f5ff;
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .tag.arabic {
+            background-color: #e8f5e9;
+            color: var(--sheets-color);
+        }
+        
+        .tag.english {
+            background-color: #e3f2fd;
+            color: #2196F3;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .play-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .sheets-btn {
+            background-color: var(--sheets-color);
+            color: white;
+        }
+        
+        .download-btn {
+            background-color: #e9ecef;
+            color: var(--dark-color);
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        /* تصميم لوحة التحكم الإدارية */
+        .admin-panel {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .admin-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-admin:hover {
+            color: var(--secondary-color);
+        }
+        
+        .admin-forms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .form-container {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+        
+        .form-title {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .language-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .language-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-option.active {
+            border-color: var(--sheets-color);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .language-option input {
+            display: none;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #5a4fcc;
+        }
+        
+        /* تصميم الفوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-container {
+                padding: 0 1rem;
+            }
+            
+            .category-tabs {
+                gap: 0.5rem;
+            }
+            
+            .tab-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .admin-forms {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(106, 90, 205, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(106, 90, 205, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(106, 90, 205, 0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>منصة المعلمات التفاعلية</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-tab="all">الرئيسية</a></li>
+                    <li><a href="#" data-tab="stories">القصص</a></li>
+                    <li><a href="#" data-tab="games">الألعاب</a></li>
+                    <li><a href="#" data-tab="sheets">الشيتات</a></li>
+                    <li><a href="#" data-tab="new">الأحدث</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-controls">
+                <button class="admin-btn" id="adminToggle">
+                    <i class="fas fa-cog"></i> لوحة التحكم
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="main-container">
+        <section class="welcome-section fade-in">
+            <h1>مرحبًا بكم في منصة المعلمات التفاعلية</h1>
+            <p>منصة متكاملة تقدم مجموعة متنوعة من القصص التعليمية التفاعلية، الألعاب المسلية، وأوراق العمل (الشيتات) باللغتين العربية والإنجليزية. يمكنك استخدام المحتوى مباشرة على الموقع أو تحميله لاستخدامه لاحقًا.</p>
+        </section>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-tab="all">
+                <i class="fas fa-th-large"></i> الكل
+            </button>
+            <button class="tab-btn" data-tab="stories">
+                <i class="fas fa-book"></i> القصص
+            </button>
+            <button class="tab-btn" data-tab="games">
+                <i class="fas fa-gamepad"></i> الألعاب
+            </button>
+            <button class="tab-btn" data-tab="sheets">
+                <i class="fas fa-file-alt"></i> الشيتات
+            </button>
+            <button class="tab-btn" data-tab="popular">الأكثر شهرة</button>
+        </div>
+        
+        <!-- عرض القصص والألعاب والشيتات -->
+        <div class="content-grid" id="contentGrid">
+            <!-- سيتم ملء المحتوى ديناميكيًا بواسطة JavaScript -->
+        </div>
+        
+        <!-- لوحة التحكم الإدارية -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2 class="admin-title"><i class="fas fa-user-shield"></i> لوحة التحكم الإدارية</h2>
+                <button class="close-admin" id="closeAdmin"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="admin-forms">
+                <!-- نموذج إضافة قصة جديدة -->
+                <div class="form-container">
+                    <h3 class="form-title"><i class="fas fa-book"></i> إضافة قصة جديدة</h3>
+                    <form id="addStoryForm">
+                        <div class="form-group">
+                            <label for="storyTitle">عنوان القصة</label>
+                            <input type="text" id="storyTitle" class="form-control" placeholder="أدخل عنوان القصة" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyDescription">وصف القصة</label>
+                            <textarea id="storyDescription" class="form-control" placeholder="أدخل وصفًا للقصة" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyImage">رابط صورة الغلاف</label>
+                            <input type="text" id="storyImage" class="form-control" placeholder="https://example.com/story-image.jpg" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyTags">الكلمات المفتاحية (مفصولة بفاصلة)</label>
+                            <input type="text" id="storyTags" class="form-control" placeholder="تعليمية, أطفال, مفيدة" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyContent">رابط القصة (PDF أو صفحة ويب)</label>
+                            <input type="text" id="storyContent" class="form-control" placeholder="https://example.com/story.pdf" required>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">إضافة القصة</button>
+                    </form>
+                </div>
+                
+                <!-- نموذج إضافة لعبة جديدة -->
+                <div class="form-container">
+                    <h3 class="form-title"><i class="fas fa-gamepad"></i> إضافة لعبة جديدة</h3>
+                    <form id="addGameForm">
+                        <div class="form-group">
+                            <label for="gameTitle">عنوان اللعبة</label>
+                            <input type="text" id="gameTitle" class="form-control" placeholder="أدخل عنوان اللعبة" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gameDescription">وصف اللعبة</label>
+                            <textarea id="gameDescription" class="form-control" placeholder="أدخل وصفًا للعبة" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gameImage">رابط صورة اللعبة</label>
+                            <input type="text" id="gameImage" class="form-control" placeholder="https://example.com/game-image.jpg" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gameTags">الكلمات المفتاحية (مفصولة بفاصلة)</label>
+                            <input type="text" id="gameTags" class="form-control" placeholder="تعليمية, أطفال, رياضيات" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gameLink">رابط تشغيل اللعبة</label>
+                            <input type="text" id="gameLink" class="form-control" placeholder="https://example.com/game.html" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gameDownload">رابط تحميل اللعبة (اختياري)</label>
+                            <input type="text" id="gameDownload" class="form-control" placeholder="https://example.com/game.zip">
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">إضافة اللعبة</button>
+                    </form>
+                </div>
+                
+                <!-- نموذج إضافة شيت (ورقة عمل) جديدة -->
+                <div class="form-container">
+                    <h3 class="form-title"><i class="fas fa-file-alt"></i> إضافة شيت (ورقة عمل) جديدة</h3>
+                    <form id="addSheetForm">
+                        <div class="form-group">
+                            <label for="sheetTitle">عنوان الشيت</label>
+                            <input type="text" id="sheetTitle" class="form-control" placeholder="أدخل عنوان ورقة العمل" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sheetDescription">وصف الشيت</label>
+                            <textarea id="sheetDescription" class="form-control" placeholder="أدخل وصفًا لورقة العمل" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sheetImage">رابط صورة الشيت</label>
+                            <input type="text" id="sheetImage" class="form-control" placeholder="https://example.com/sheet-image.jpg" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sheetTags">الكلمات المفتاحية (مفصولة بفاصلة)</label>
+                            <input type="text" id="sheetTags" class="form-control" placeholder="رياضيات, عربي, انجليزي" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>لغة الشيت</label>
+                            <div class="language-options">
+                                <div class="language-option active" data-lang="arabic">
+                                    <input type="radio" name="sheetLanguage" value="arabic" checked>
+                                    <i class="fas fa-language"></i> عربي
+                                </div>
+                                <div class="language-option" data-lang="english">
+                                    <input type="radio" name="sheetLanguage" value="english">
+                                    <i class="fas fa-globe"></i> English
+                                </div>
+                                <div class="language-option" data-lang="both">
+                                    <input type="radio" name="sheetLanguage" value="both">
+                                    <i class="fas fa-exchange-alt"></i> الاثنين معًا
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sheetContent">رابط الشيت (PDF أو صفحة ويب)</label>
+                            <input type="text" id="sheetContent" class="form-control" placeholder="https://example.com/sheet.pdf" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sheetDownload">رابط تحميل الشيت (اختياري)</label>
+                            <input type="text" id="sheetDownload" class="form-control" placeholder="https://example.com/sheet.zip">
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">إضافة الشيت</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>منصة المعلمات التفاعلية</span>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">عن المنصة</a>
+                <a href="#">اتصل بنا</a>
+                <a href="#">الشروط والأحكام</a>
+                <a href="#">سياسة الخصوصية</a>
+            </div>
+            
+            <p class="copyright">© 2023 جميع الحقوق محفوظة. منصة المعلمات التفاعلية</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات القصص والألعاب والشيتات الأولية
+        const contentItems = [
+            {
+                id: 1,
+                type: "story",
+                title: "مغامرة في الغابة",
+                description: "قصة تفاعلية تعلم الأطفال أهمية التعاون وحب الطبيعة من خلال مغامرة شيقة في الغابة.",
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["مغامرة", "تعليمية", "للأطفال"],
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: true,
+                isPopular: true
+            },
+            {
+                id: 2,
+                type: "game",
+                title: "لعبة الأرقام الممتعة",
+                description: "لعبة تعليمية تساعد الأطفال على تعلم الأرقام والحساب بطريقة ممتعة وجذابة.",
+                image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["رياضيات", "تعليمية", "تفاعلية"],
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: true,
+                isPopular: true
+            },
+            {
+                id: 3,
+                type: "sheet",
+                title: "تمارين الحروف العربية",
+                description: "ورقة عمل تساعد الأطفال على تعلم الحروف العربية وتدريبهم على الكتابة بشكل صحيح.",
+                image: "https://images.unsplash.com/photo-1589256460620-9b2d8b13d5ac?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["عربي", "حروف", "كتابة"],
+                language: "arabic",
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: true,
+                isPopular: true
+            },
+            {
+                id: 4,
+                type: "sheet",
+                title: "English Alphabet Worksheets",
+                description: "A complete set of worksheets for teaching English alphabet letters and basic words.",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["English", "Alphabet", "Worksheets"],
+                language: "english",
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: true,
+                isPopular: false
+            },
+            {
+                id: 5,
+                type: "story",
+                title: "رحلة إلى الفضاء",
+                description: "انضم إلى بدر في رحلته المذهلة إلى الفضاء حيث يتعلم عن الكواكب والنجوم والمجرات.",
+                image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["فضاء", "علمية", "مغامرة"],
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: false,
+                isPopular: true
+            },
+            {
+                id: 6,
+                type: "game",
+                title: "تحدي الكلمات",
+                description: "لعبة مسلية تساعد الأطفال على تعلم الكلمات الجديدة وتحسين مهاراتهم اللغوية.",
+                image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["لغة عربية", "تعليمية", "كلمات"],
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: false,
+                isPopular: false
+            },
+            {
+                id: 7,
+                type: "sheet",
+                title: "Math Exercises - الجمع والطرح",
+                description: "ورقة عمل باللغتين العربية والإنجليزية تحتوي على تمارين في الجمع والطرح للصفوف الأولى.",
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["رياضيات", "عربي", "انجليزي", "جمع", "طرح"],
+                language: "both",
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: false,
+                isPopular: true
+            },
+            {
+                id: 8,
+                type: "sheet",
+                title: "Animals Coloring Sheets",
+                description: "مجموعة أوراق تلوين للحيوانات مع أسمائها باللغتين العربية والإنجليزية.",
+                image: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                tags: ["تلوين", "حيوانات", "عربي", "انجليزي"],
+                language: "both",
+                contentLink: "#",
+                downloadLink: "#",
+                isNew: false,
+                isPopular: false
+            }
+        ];
+
+        // عناصر DOM
+        const contentGrid = document.getElementById('contentGrid');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminToggle = document.getElementById('adminToggle');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const navLinks = document.querySelectorAll('nav a');
+        const addStoryForm = document.getElementById('addStoryForm');
+        const addGameForm = document.getElementById('addGameForm');
+        const addSheetForm = document.getElementById('addSheetForm');
+        const languageOptions = document.querySelectorAll('.language-option');
+
+        // تهيئة عرض المحتوى
+        function renderContent(filter = 'all') {
+            contentGrid.innerHTML = '';
+            
+            let filteredItems = contentItems;
+            
+            if (filter === 'stories') {
+                filteredItems = contentItems.filter(item => item.type === 'story');
+            } else if (filter === 'games') {
+                filteredItems = contentItems.filter(item => item.type === 'game');
+            } else if (filter === 'sheets') {
+                filteredItems = contentItems.filter(item => item.type === 'sheet');
+            } else if (filter === 'new') {
+                filteredItems = contentItems.filter(item => item.isNew);
+            } else if (filter === 'popular') {
+                filteredItems = contentItems.filter(item => item.isPopular);
+            }
+            
+            filteredItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card fade-in';
+                
+                // تحديد الأيقونة والنصوص حسب النوع
+                let typeIcon, typeText, playText, playBtnClass, badgeHTML = '';
+                
+                if (item.type === 'story') {
+                    typeIcon = 'fas fa-book';
+                    typeText = 'قصة';
+                    playText = 'قراءة القصة';
+                    playBtnClass = 'play-btn';
+                } else if (item.type === 'game') {
+                    typeIcon = 'fas fa-gamepad';
+                    typeText = 'لعبة';
+                    playText = 'تشغيل اللعبة';
+                    playBtnClass = 'play-btn';
+                } else if (item.type === 'sheet') {
+                    typeIcon = 'fas fa-file-alt';
+                    typeText = 'شيت';
+                    playText = 'عرض الشيت';
+                    playBtnClass = 'sheets-btn';
+                    
+                    // إضافة بادج للغة
+                    let langText = '';
+                    if (item.language === 'arabic') langText = 'عربي';
+                    else if (item.language === 'english') langText = 'English';
+                    else if (item.language === 'both') langText = 'عربي/English';
+                    
+                    badgeHTML = `<div class="card-badge">${langText}</div>`;
+                }
+                
+                // إنشاء العلامات مع تصنيفات اللغة
+                let tagsHTML = '';
+                item.tags.forEach(tag => {
+                    let tagClass = 'tag';
+                    if (tag === 'عربي' || tag.includes('عربي')) tagClass += ' arabic';
+                    else if (tag === 'انجليزي' || tag === 'English' || tag.includes('English')) tagClass += ' english';
+                    
+                    tagsHTML += `<span class="${tagClass}">${tag}</span>`;
+                });
+                
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${item.image}" alt="${item.title}" class="card-img">
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3 class="card-title">${item.title}</h3>
+                            <span class="tag">${typeText}</span>
+                        </div>
+                        <p class="card-description">${item.description}</p>
+                        <div class="card-tags">
+                            ${tagsHTML}
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn ${playBtnClass}" onclick="playContent(${item.id})">
+                                <i class="fas fa-play"></i> ${playText}
+                            </button>
+                            <button class="action-btn download-btn" onclick="downloadContent(${item.id})">
+                                <i class="fas fa-download"></i> تحميل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                contentGrid.appendChild(card);
+            });
+            
+            // إضافة رسالة إذا لم يكن هناك محتوى
+            if (filteredItems.length === 0) {
+                contentGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <i class="fas fa-inbox" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #666;">لا يوجد محتوى لعرضه</h3>
+                        <p style="color: #888;">جرب تصفية أخرى أو أضف محتوى جديدًا من لوحة التحكم.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // تشغيل المحتوى
+        function playContent(itemId) {
+            const item = contentItems.find(item => item.id === itemId);
+            if (item) {
+                const typeName = item.type === 'story' ? 'القصة' : item.type === 'game' ? 'اللعبة' : 'الشيت';
+                alert(`سيتم فتح ${typeName}: "${item.title}".\nفي النسخة الكاملة، سيتم فتح الرابط: ${item.contentLink}`);
+                // في التطبيق الحقيقي، ستكون هناك نافذة معاينة أو يتم فتح الرابط
+            }
+        }
+
+        // تحميل المحتوى
+        function downloadContent(itemId) {
+            const item = contentItems.find(item => item.id === itemId);
+            if (item) {
+                const typeName = item.type === 'story' ? 'القصة' : item.type === 'game' ? 'اللعبة' : 'الشيت';
+                alert(`سيبدأ تحميل ${typeName}: "${item.title}".`);
+                // في التطبيق الحقيقي، سيتم تحميل الملف من الرابط
+            }
+        }
+
+        // إضافة قصة جديدة
+        function addStory(title, description, image, tags, contentLink) {
+            const newId = contentItems.length > 0 ? Math.max(...contentItems.map(item => item.id)) + 1 : 1;
+            
+            const newStory = {
+                id: newId,
+                type: "story",
+                title: title,
+                description: description,
+                image: image,
+                tags: tags.split(',').map(tag => tag.trim()),
+                contentLink: contentLink,
+                downloadLink: contentLink,
+                isNew: true,
+                isPopular: false
+            };
+            
+            contentItems.unshift(newStory);
+            renderContent(document.querySelector('.tab-btn.active').dataset.tab);
+            
+            alert(`تمت إضافة القصة "${title}" بنجاح!`);
+        }
+
+        // إضافة لعبة جديدة
+        function addGame(title, description, image, tags, gameLink, downloadLink) {
+            const newId = contentItems.length > 0 ? Math.max(...contentItems.map(item => item.id)) + 1 : 1;
+            
+            const newGame = {
+                id: newId,
+                type: "game",
+                title: title,
+                description: description,
+                image: image,
+                tags: tags.split(',').map(tag => tag.trim()),
+                contentLink: gameLink,
+                downloadLink: downloadLink || gameLink,
+                isNew: true,
+                isPopular: false
+            };
+            
+            contentItems.unshift(newGame);
+            renderContent(document.querySelector('.tab-btn.active').dataset.tab);
+            
+            alert(`تمت إضافة اللعبة "${title}" بنجاح!`);
+        }
+
+        // إضافة شيت جديد
+        function addSheet(title, description, image, tags, language, contentLink, downloadLink) {
+            const newId = contentItems.length > 0 ? Math.max(...contentItems.map(item => item.id)) + 1 : 1;
+            
+            const newSheet = {
+                id: newId,
+                type: "sheet",
+                title: title,
+                description: description,
+                image: image,
+                tags: tags.split(',').map(tag => tag.trim()),
+                language: language,
+                contentLink: contentLink,
+                downloadLink: downloadLink || contentLink,
+                isNew: true,
+                isPopular: false
+            };
+            
+            contentItems.unshift(newSheet);
+            renderContent(document.querySelector('.tab-btn.active').dataset.tab);
+            
+            alert(`تمت إضافة الشيت "${title}" بنجاح!`);
+        }
+
+        // أحداث التبويب
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.dataset.tab;
+                renderContent(filter);
+            });
+        });
+
+        // أحداث التنقل
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                const filter = link.dataset.tab;
+                renderContent(filter);
+                
+                // تحديث أزرار التبويب
+                tabButtons.forEach(btn => {
+                    if (btn.dataset.tab === filter) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // إظهار/إخفاء لوحة التحكم
+        adminToggle.addEventListener('click', () => {
+            adminPanel.style.display = 'block';
+            adminToggle.innerHTML = '<i class="fas fa-eye-slash"></i> إخفاء اللوحة';
+            adminToggle.classList.add('pulse');
+        });
+
+        closeAdmin.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+            adminToggle.innerHTML = '<i class="fas fa-cog"></i> لوحة التحكم';
+            adminToggle.classList.remove('pulse');
+        });
+
+        // خيارات اللغة في نموذج إضافة الشيتات
+        languageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                languageOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                option.querySelector('input').checked = true;
+            });
+        });
+
+        // تقديم نموذج إضافة قصة
+        addStoryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('storyTitle').value;
+            const description = document.getElementById('storyDescription').value;
+            const image = document.getElementById('storyImage').value;
+            const tags = document.getElementById('storyTags').value;
+            const contentLink = document.getElementById('storyContent').value;
+            
+            addStory(title, description, image, tags, contentLink);
+            addStoryForm.reset();
+        });
+
+        // تقديم نموذج إضافة لعبة
+        addGameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('gameTitle').value;
+            const description = document.getElementById('gameDescription').value;
+            const image = document.getElementById('gameImage').value;
+            const tags = document.getElementById('gameTags').value;
+            const gameLink = document.getElementById('gameLink').value;
+            const downloadLink = document.getElementById('gameDownload').value;
+            
+            addGame(title, description, image, tags, gameLink, downloadLink);
+            addGameForm.reset();
+        });
+
+        // تقديم نموذج إضافة شيت
+        addSheetForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('sheetTitle').value;
+            const description = document.getElementById('sheetDescription').value;
+            const image = document.getElementById('sheetImage').value;
+            const tags = document.getElementById('sheetTags').value;
+            const language = document.querySelector('input[name="sheetLanguage"]:checked').value;
+            const contentLink = document.getElementById('sheetContent').value;
+            const downloadLink = document.getElementById('sheetDownload').value;
+            
+            addSheet(title, description, image, tags, language, contentLink, downloadLink);
+            addSheetForm.reset();
+        });
+
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent();
+        });
+    </script>
+</body>
+</html>

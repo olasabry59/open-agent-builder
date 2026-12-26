@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useMemo } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/shadcn/tabs";
 import { Workflow } from "@/lib/workflow/types";
-import { useQuery } from "convex/react";
+import { useQuery } from "@/lib/stubs/compat";
 import { api } from "@/convex/_generated/api";
 
 interface TestEndpointPanelProps {

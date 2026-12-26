@@ -5,9 +5,8 @@ import { useState, useEffect } from "react";
 import { Globe, Brain, Database, Package, Loader2, ChevronDown } from "lucide-react";
 import type { Node } from "@xyflow/react";
 import { toast } from "sonner";
-import { useQuery } from "convex/react";
+import { useQuery, useUser } from "@/lib/stubs/compat";
 import { api } from "@/convex/_generated/api";
-import { useUser } from "@clerk/nextjs";
 
 interface MCPPanelProps {
   node: Node | null;

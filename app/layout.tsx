@@ -11,7 +11,9 @@ import Scrollbar from "@/components/ui/scrollbar";
 import { BigIntProvider } from "@/components/providers/BigIntProvider";
 import "styles/main.css";
 
-const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+const convex = convexUrl ? new ConvexReactClient(convexUrl) : null;
 
 const robotoMono = Roboto_Mono({
   subsets: ["latin"],
@@ -19,8 +21,18 @@ const robotoMono = Roboto_Mono({
   variable: "--font-roboto-mono",
 });
 
-// Metadata must be in a separate server component
-// For now, set via document head
+function Providers({ children }: { children: React.ReactNode }) {
+  if (clerkPublishableKey && convex) {
+    return (
+      <ClerkProvider>
+        <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
+          {children}
+        </ConvexProviderWithClerk>
+      </ClerkProvider>
+    );
+  }
+  return <>{children}</>;
+}
 
 export default function RootLayout({
   children,
@@ -28,27 +40,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ClerkProvider>
-      <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
-        <html lang="en">
-          <head>
-            <title>Open Agent Builder</title>
-            <meta name="description" content="Build AI agents and workflows with visual programming" />
-            <link rel="icon" href="/favicon.png" />
-            <ColorStyles />
-          </head>
-          <body
-            className={`${GeistMono.variable} ${robotoMono.variable} font-sans text-accent-black bg-background-base overflow-x-clip`}
-          >
-            <BigIntProvider>
-              <main className="overflow-x-clip">{children}</main>
-              <Scrollbar />
-              <Toaster position="bottom-right" />
-            </BigIntProvider>
-          </body>
-        </html>
-      </ConvexProviderWithClerk>
-    </ClerkProvider>
+    <Providers>
+      <html lang="en">
+        <head>
+          <title>Open Agent Builder</title>
+          <meta name="description" content="Build AI agents and workflows with visual programming" />
+          <link rel="icon" href="/favicon.png" />
+          <ColorStyles />
+        </head>
+        <body
+          className={`${GeistMono.variable} ${robotoMono.variable} font-sans text-accent-black bg-background-base overflow-x-clip`}
+        >
+          <BigIntProvider>
+            <main className="overflow-x-clip">{children}</main>
+            <Scrollbar />
+            <Toaster position="bottom-right" />
+          </BigIntProvider>
+        </body>
+      </html>
+    </Providers>
   );
 }
-

@@ -9,13 +9,6 @@ export const dynamic = 'force-dynamic';
  */
 export async function POST(request: NextRequest) {
   try {
-    if (!isConvexConfigured()) {
-      return NextResponse.json({
-        success: false,
-        message: 'Convex not configured',
-      }, { status: 500 });
-    }
-
     const convex = await getAuthenticatedConvexClient();
 
     // Get all templates from static file

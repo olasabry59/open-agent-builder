@@ -9,15 +9,6 @@ export const dynamic = 'force-dynamic';
  */
 export async function GET(request: NextRequest) {
   try {
-    if (!isConvexConfigured()) {
-      return NextResponse.json({
-        workflows: [],
-        total: 0,
-        source: 'none',
-        message: 'Convex not configured. Add NEXT_PUBLIC_CONVEX_URL to .env.local',
-      });
-    }
-
     const convex = await getAuthenticatedConvexClient();
     const workflows = await convex.query(api.workflows.listWorkflows, {});
 
@@ -82,12 +73,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!isConvexConfigured()) {
-      return NextResponse.json({
-        success: false,
-        message: 'Convex not configured. Add NEXT_PUBLIC_CONVEX_URL to .env.local',
-      }, { status: 500 });
-    }
+    // Falls back to in-memory store when Convex is not configured
 
     // Validate workflow has required fields
     if (!workflow.nodes || !Array.isArray(workflow.nodes)) {
@@ -154,13 +140,6 @@ export async function DELETE(request: NextRequest) {
         { error: 'Workflow ID is required' },
         { status: 400 }
       );
-    }
-
-    if (!isConvexConfigured()) {
-      return NextResponse.json({
-        success: false,
-        message: 'Convex not configured',
-      }, { status: 500 });
     }
 
     const convex = await getAuthenticatedConvexClient();

@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 
 // Define public routes that don't require authentication
@@ -19,7 +21,11 @@ const isApiKeyRoute = createRouteMatcher([
   '/api/workflows/:workflowId/resume',
 ])
 
-export default clerkMiddleware(async (auth, request) => {
+const isClerkConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+)
+
+const clerkHandler = clerkMiddleware(async (auth, request) => {
   // API key routes bypass Clerk auth (will be validated in the route handler)
   if (isApiKeyRoute(request)) {
     return
@@ -31,10 +37,17 @@ export default clerkMiddleware(async (auth, request) => {
   }
 })
 
+export default function proxy(request: NextRequest, event: any) {
+  if (!isClerkConfigured) {
+    return NextResponse.next()
+  }
+  return clerkHandler(request, event)
+}
+
 export const config = {
   matcher: [
     // Skip Next.js internals and static files
-    '/((?!_next|[^?]*\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
+    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
     // Always run for API routes
     '/(api|trpc)(.*)',
   ],
